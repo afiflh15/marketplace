@@ -12,12 +12,20 @@ export default function Navbar() {
             Marketplace
           </span>
         </Link>
-        <Link
-          href="/create"
-          className="rounded-full bg-blue-600 px-5 py-2.5 text-sm font-bold text-white shadow-md shadow-blue-200 transition-colors hover:bg-blue-700"
-        >
-          + Create listing
-        </Link>
+        <div className="flex items-center gap-2 sm:gap-3">
+          <Link
+            href="/sell"
+            className="rounded-full px-4 py-2.5 text-sm font-bold text-blue-700 transition-colors hover:bg-blue-50"
+          >
+            Sell &amp; get paid
+          </Link>
+          <Link
+            href="/create"
+            className="rounded-full bg-blue-600 px-5 py-2.5 text-sm font-bold text-white shadow-md shadow-blue-200 transition-colors hover:bg-blue-700"
+          >
+            + Create listing
+          </Link>
+        </div>
       </nav>
     </header>
   );

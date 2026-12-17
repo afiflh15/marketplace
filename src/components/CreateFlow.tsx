@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import CreateListingForm from "@/components/CreateListingForm";
+import SellerDashboard from "@/components/SellerDashboard";
 
 type ListingType = {
   key: string;
@@ -64,16 +65,24 @@ export default function CreateFlow() {
           <nav className="flex flex-col gap-1 text-sm">
             <button
               onClick={() => setSelected(null)}
-              className="rounded-lg px-2 py-1.5 text-left text-gray-700 hover:bg-gray-100"
+              className={`rounded-lg px-2 py-1.5 text-left hover:bg-gray-100 ${
+                selected === null || selected === "item"
+                  ? "bg-blue-50 font-semibold text-blue-700"
+                  : "text-gray-700"
+              }`}
             >
               🏷️ Choose listing type
             </button>
-            <Link
-              href="/"
-              className="rounded-lg px-2 py-1.5 text-gray-700 hover:bg-gray-100"
+            <button
+              onClick={() => setSelected("your-listings")}
+              className={`rounded-lg px-2 py-1.5 text-left hover:bg-gray-100 ${
+                selected === "your-listings"
+                  ? "bg-blue-50 font-semibold text-blue-700"
+                  : "text-gray-700"
+              }`}
             >
               📄 Your listings
-            </Link>
+            </button>
             <span className="rounded-lg px-2 py-1.5 text-gray-400">
               ❓ Seller help
             </span>
@@ -89,7 +98,9 @@ export default function CreateFlow() {
           </Link>
         </div>
 
-        {selected === "item" ? (
+        {selected === "your-listings" ? (
+          <SellerDashboard />
+        ) : selected === "item" ? (
           <div className="mx-auto max-w-6xl">
             <button
               onClick={() => setSelected(null)}

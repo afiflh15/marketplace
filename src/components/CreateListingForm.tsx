@@ -11,6 +11,7 @@ export default function CreateListingForm() {
 
   const [title, setTitle] = useState("");
   const [price, setPrice] = useState("");
+  const [stock, setStock] = useState("1");
   const [category, setCategory] = useState<string>(CATEGORIES[0]);
   const [location, setLocation] = useState("");
   const [email, setEmail] = useState("");
@@ -34,6 +35,12 @@ export default function CreateListingForm() {
     const priceNumber = Number(price);
     if (!Number.isFinite(priceNumber) || priceNumber < 0) {
       setError("Please enter a valid price.");
+      return;
+    }
+
+    const stockNumber = Math.floor(Number(stock));
+    if (!Number.isFinite(stockNumber) || stockNumber < 1) {
+      setError("Please enter a valid stock (at least 1).");
       return;
     }
 
@@ -61,9 +68,10 @@ export default function CreateListingForm() {
         title: title.trim(),
         description: description.trim() || null,
         price: priceNumber,
+        stock: stockNumber,
         category,
         location: location.trim() || null,
-        seller_email: email.trim(),
+        seller_email: email.trim().toLowerCase(),
         image_url: imageUrl,
       });
 
@@ -119,6 +127,20 @@ export default function CreateListingForm() {
             value={price}
             onChange={(e) => setPrice(e.target.value)}
             placeholder="99"
+            className={inputClass}
+          />
+        </label>
+
+        <label className="flex flex-col gap-1 text-sm font-medium text-gray-700">
+          Stock
+          <input
+            required
+            type="number"
+            min="1"
+            step="1"
+            value={stock}
+            onChange={(e) => setStock(e.target.value)}
+            placeholder="1"
             className={inputClass}
           />
         </label>

@@ -10,6 +10,11 @@ export default function ListingCard({ listing }: { listing: Listing }) {
       className="group soft-card overflow-hidden transition-transform duration-200 hover:-translate-y-1 hover:shadow-lg"
     >
       <div className="relative aspect-square w-full bg-blue-50">
+        {(listing.status === "sold" || (listing.stock ?? 0) <= 0) && (
+          <span className="absolute left-2 top-2 z-10 rounded-full bg-gray-800 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-white">
+            Sold out
+          </span>
+        )}
         {listing.image_url ? (
           <Image
             src={listing.image_url}

@@ -1,15 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import { supabase } from "@/lib/supabase";
 
 export default function MessageSellerForm({
   listingId,
-  sellerEmail,
   listingTitle,
 }: {
   listingId: string;
-  sellerEmail: string;
   listingTitle: string;
 }) {
   const [buyerEmail, setBuyerEmail] = useState("");
@@ -22,20 +19,23 @@ export default function MessageSellerForm({
     setError(null);
     setStatus("sending");
 
-    const { error: insertError } = await supabase.from("messages").insert({
-      listing_id: listingId,
-      buyer_email: buyerEmail.trim(),
-      seller_email: sellerEmail,
-      message: message.trim(),
-    });
-
-    if (insertError) {
-      setError(insertError.message);
+    try {
+      const res = await fetch("/api/message", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          listingId,
+          buyerEmail: buyerEmail.trim(),
+          message: message.trim(),
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Could not send message.");
+      setStatus("sent");
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Could not send message.");
       setStatus("idle");
-      return;
     }
-
-    setStatus("sent");
   }
 
   const inputClass =
